@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,45 +13,75 @@
             padding: 0;
             line-height: 1.6;
         }
+
         .navbar {
             background-color: #333;
             color: white;
             padding: 1rem;
         }
+
         .navbar a {
             color: white;
             text-decoration: none;
             margin-right: 1rem;
         }
+
         .navbar a:hover {
             text-decoration: underline;
         }
+
+        .navbar form {
+            display: inline;
+        }
+
+        .navbar button.logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 1rem;
+            font-size: inherit;
+            font-family: inherit;
+        }
+
+        .navbar button.logout-btn:hover {
+            text-decoration: underline;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 2rem;
         }
+
         .messages {
             list-style: none;
             padding: 0;
         }
+
         .messages li {
             padding: 0.5rem;
             margin-bottom: 0.5rem;
             border-radius: 4px;
         }
+
         .messages .success {
             background-color: #d4edda;
             color: #155724;
         }
+
         .messages .error {
             background-color: #f8d7da;
             color: #721c24;
         }
+
         .messages .info {
             background-color: #d1ecf1;
             color: #0c5460;
         }
+
         .btn {
             display: inline-block;
             padding: 0.5rem 1rem;
@@ -61,65 +92,76 @@
             border: none;
             cursor: pointer;
         }
+
         .btn:hover {
             background-color: #0056b3;
         }
+
         .btn-danger {
             background-color: #dc3545;
         }
+
         .btn-danger:hover {
             background-color: #c82333;
         }
+
         .form-group {
             margin-bottom: 1rem;
         }
+
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
         }
+
         .form-control {
             width: 100%;
             padding: 0.5rem;
             border: 1px solid #ddd;
             border-radius: 4px;
         }
+
         .form-check-input {
             margin-right: 0.5rem;
         }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
+
 <body>
     <nav class="navbar">
         <div class="container">
             <a href="{% url 'landing' %}">Home</a>
             <a href="{% url 'document-list' %}">Documents</a>
             {% if user.is_authenticated %}
-                <a href="{% url 'my-documents' %}">My Documents</a>
-                <a href="{% url 'document-upload' %}">Upload Document</a>
-                {% if user.is_staff %}
-                    <a href="{% url 'admin:index' %}">Admin</a>
-                {% endif %}
-                <span style="float: right;">
-                    <span>Hello, {{ user.username }}</span>
-                    <a href="{% url 'logout' %}">Logout</a>
-                </span>
+            <a href="{% url 'my-documents' %}">My Documents</a>
+            <a href="{% url 'document-upload' %}">Upload Document</a>
+            {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}">Admin</a>
+            {% endif %}
+            <span style="float: right;">
+                <span>Hello, {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout!</button>
+                </form>
+            </span>
             {% else %}
-                <span style="float: right;">
-                    <a href="{% url 'login' %}">Login</a>
-                    <a href="{% url 'register' %}">Register</a>
-                </span>
+            <span style="float: right;">
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            </span>
             {% endif %}
         </div>
     </nav>
 
     <div class="container">
         {% if messages %}
-            <ul class="messages">
-                {% for message in messages %}
-                    <li class="{{ message.tags }}">{{ message }}</li>
-                {% endfor %}
-            </ul>
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
         {% endif %}
 
         {% block content %}{% endblock %}
@@ -127,4 +169,5 @@
 
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>
