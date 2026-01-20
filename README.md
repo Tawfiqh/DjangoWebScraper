@@ -46,7 +46,7 @@ DjangoTemplate26/
 
 2. **Create a virtual environment** (recommended):
    ```bash
-   python3 -m venv venv
+   python3.12 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    source venv/bin/activate.fish # On Fish 
    ```
