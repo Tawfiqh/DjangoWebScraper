@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ document.title }} - Django Template{% endblock %}
+
+{% block content %}
+<h1>{{ document.title }}</h1>
+
+{% if document.description %}
+    <p><strong>Description:</strong> {{ document.description }}</p>
+{% endif %}
+
+<p>
+    {% if document.subject %}<strong>Subject:</strong> {{ document.subject }}<br>{% endif %}
+    {% if document.lecture_date %}<strong>Date:</strong> {{ document.lecture_date }}<br>{% endif %}
+    <strong>Uploaded by:</strong> {{ document.owner.username }}<br>
+    <strong>Uploaded:</strong> {{ document.upload_datetime|date:"M d, Y H:i" }}<br>
+    <strong>Visibility:</strong> {% if document.is_public %}Public{% else %}Private{% endif %}
+</p>
+
+{% if document.tags.all %}
+    <p><strong>Tags:</strong> 
+        {% for tag in document.tags.all %}
+            {{ tag.name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+{% endif %}
+
+<p>
+    <a href="{{ document.file.url }}" class="btn" target="_blank">Download/View File</a>
+</p>
+
+{% if document.can_edit user %}
+    <p>
+        <a href="{% url 'document-edit' document.pk %}" class="btn">Edit Document</a>
+        <a href="{% url 'document-delete' document.pk %}" class="btn btn-danger">Delete Document</a>
+    </p>
+{% endif %}
+
+<p><a href="{% url 'document-list' %}">Back to Documents</a></p>
+{% endblock %}

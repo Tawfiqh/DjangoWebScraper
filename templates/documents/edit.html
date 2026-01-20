@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Document - Django Template{% endblock %}
+
+{% block content %}
+<h1>Edit Document: {{ document.title }}</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    {% if form.errors %}
+        <div class="messages">
+            <li class="error">Please correct the errors below.</li>
+        </div>
+    {% endif %}
+    
+    <div class="form-group">
+        <label for="{{ form.title.id_for_label }}">Title *</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+            <div class="error">{{ form.title.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <div class="error">{{ form.description.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.file.id_for_label }}">File *</label>
+        {{ form.file }}
+        {% if form.file.errors %}
+            <div class="error">{{ form.file.errors }}</div>
+        {% endif %}
+        <small>Current file: <a href="{{ document.file.url }}" target="_blank">{{ document.file.name }}</a></small>
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.subject.id_for_label }}">Subject/Category</label>
+        {{ form.subject }}
+        {% if form.subject.errors %}
+            <div class="error">{{ form.subject.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.lecture_date.id_for_label }}">Date</label>
+        {{ form.lecture_date }}
+        {% if form.lecture_date.errors %}
+            <div class="error">{{ form.lecture_date.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.tags.id_for_label }}">Tags</label>
+        {{ form.tags }}
+        {% if form.tags.errors %}
+            <div class="error">{{ form.tags.errors }}</div>
+        {% endif %}
+        <small>Hold Ctrl (Cmd on Mac) to select multiple tags.</small>
+    </div>
+    
+    <div class="form-group">
+        <label>
+            {{ form.is_public }}
+            Make this document public (visible to all users)
+        </label>
+        {% if form.is_public.errors %}
+            <div class="error">{{ form.is_public.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <button type="submit" class="btn">Save Changes</button>
+    <a href="{% url 'document-detail' document.pk %}" class="btn">Cancel</a>
+</form>
+{% endblock %}

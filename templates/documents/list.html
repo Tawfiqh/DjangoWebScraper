@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Public Documents - Django Template{% endblock %}
+
+{% block content %}
+<h1>Public Documents</h1>
+
+{% if documents %}
+    <ul>
+        {% for document in documents %}
+            <li>
+                <h3><a href="{% url 'document-detail' document.pk %}">{{ document.title }}</a></h3>
+                {% if document.description %}
+                    <p>{{ document.description|truncatewords:30 }}</p>
+                {% endif %}
+                <p>
+                    {% if document.subject %}<strong>Subject:</strong> {{ document.subject }} | {% endif %}
+                    {% if document.lecture_date %}<strong>Date:</strong> {{ document.lecture_date }} | {% endif %}
+                    <strong>Uploaded by:</strong> {{ document.owner.username }} | 
+                    <strong>Uploaded:</strong> {{ document.upload_datetime|date:"M d, Y" }}
+                </p>
+                {% if document.tags.all %}
+                    <p><strong>Tags:</strong> 
+                        {% for tag in document.tags.all %}
+                            {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <p>No public documents available.</p>
+{% endif %}
+{% endblock %}
