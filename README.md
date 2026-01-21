@@ -19,18 +19,18 @@ A reusable Django project template with document management, user authentication
 
 ```
 DjangoTemplate26/
-├── config/              # Project settings package
+├── config/             # Project settings package
 │   ├── settings/       # Split settings (base, development, production)
 │   ├── urls.py         # Root URL configuration
-│   └── wsgi.py
-├── users/              # User authentication app
+│   └── wsgi.py         # WSGI=API mapping between a web server and a Python web-app
+├── core/               # Core/shared functionality (landing page)
 ├── documents/          # Document management app
 │   └── management/     # Management commands
 │       └── commands/
-├── core/               # Core/shared functionality (landing page)
-├── templates/          # Django templates
+├── media/             # User uploaded files
 ├── static/            # Static files (CSS, JS)
-└── media/             # User uploaded files
+├── templates/          # Django templates (HTML)
+└── users/              # User authentication app
 ```
 
 ## Setup Instructions
@@ -40,7 +40,20 @@ DjangoTemplate26/
 - Python 3.12 or higher (for Django 6)
 - pip (Python package manager)
 
-### Installation
+### Quick Installation & Running
+1. **Setup the project**:
+   ```bash
+   ./setup.sh
+   # chmod +x ./setup.sh # may need to run this to enable you to execute the script
+   ```
+2. **Run the web server locally for testing** (recommended):
+   ```bash
+   ./run.sh
+   # chmod +x ./run.sh # may need to run this to enable you to execute the script
+   ```
+
+
+### Installation - Full
 
 1. **Clone or copy this template** to your new project directory
 
@@ -76,6 +89,8 @@ DjangoTemplate26/
 7. **Run the development server**:
    ```bash
    python manage.py runserver
+   # or 
+   ./run.sh
    ```
 
 8. **Access the application**:
@@ -171,15 +186,18 @@ Switch between environments by changing `DJANGO_SETTINGS_MODULE` in `manage.py` 
 ## URL Structure
 
 - `/` - Landing page
+
 - `/accounts/login/` - Login
-- `/accounts/register/` - Registration
 - `/accounts/logout/` - Logout
+- `/accounts/register/` - Registration
+
 - `/documents/` - Public documents list
-- `/my/documents/` - User's own documents
+- `/documents/my/` - User's own documents
 - `/documents/<id>/` - Document detail
 - `/documents/upload/` - Upload document
 - `/documents/<id>/edit/` - Edit document
 - `/documents/<id>/delete/` - Delete document
+
 - `/admin/` - Django admin interface
 
 ## Security Notes
@@ -190,9 +208,6 @@ Switch between environments by changing `DJANGO_SETTINGS_MODULE` in `manage.py` 
 - Use HTTPS in production
 - Review and adjust security settings in `config/settings/production.py`
 
-## License
-
-This is a template project. Customize and use as needed for your projects.
 
 ## Support
 
