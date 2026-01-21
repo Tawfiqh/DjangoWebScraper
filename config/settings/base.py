@@ -24,6 +24,9 @@ INSTALLED_APPS = [
     'users',
     'documents',
     'core',
+    'scraping',
+    # Third-party apps
+    'django_q',
 ]
 
 MIDDLEWARE = [
@@ -105,3 +108,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'my-documents'
 LOGOUT_REDIRECT_URL = 'landing'
+
+# Django-Q2 Configuration
+Q_CLUSTER = {
+    'name': 'DjangoTemplate26',
+    'workers': 4,
+    'recycle': 500,
+    'timeout': 60,
+    'retry': 120,
+    'queue_limit': 50,
+    'bulk': 10,
+    'orm': 'default',
+    'sync': False,  # Set to True for synchronous execution (useful for testing)
+}
